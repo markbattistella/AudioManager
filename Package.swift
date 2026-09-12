@@ -5,10 +5,10 @@ import PackageDescription
 let package = Package(
   name: "AudioManager",
   platforms: [
-    .iOS(.v14),
-    .macOS(.v11),
-    .macCatalyst(.v14),
-    .tvOS(.v14),
+    .iOS(.v15),
+    .macOS(.v12),
+    .macCatalyst(.v15),
+    .tvOS(.v15),
     .visionOS(.v1),
   ],
   products: [

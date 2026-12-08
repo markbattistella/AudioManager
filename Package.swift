@@ -28,7 +28,15 @@ let package = Package(
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ]
-        )
+        ),
+        .testTarget(
+            name: "AudioManagerTests",
+            dependencies: ["AudioManager"],
+            resources: [.process("Resources")],
+            swiftSettings: [
+                .swiftLanguageMode(.v6)
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

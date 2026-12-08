@@ -253,6 +253,24 @@ Button("Save") { didSave.toggle() }
     .audioFeedback(.custom(MySound.success), trigger: didSave)
 ```
 
+## Overlapping Sound Effects
+
+For games and other high-rate effects, `SoundEffectPlayer` keeps several voices per sound, takes a volume for each
+play, and does its work off the calling thread. Its default session is `.ambient` and mixes with other audio.
+
+```swift
+enum Effect: CustomSoundRepresentable {
+  case clink
+  var soundFile: SoundFile { SoundFile(name: "clink", extension: .wav) }
+}
+
+let effects = SoundEffectPlayer(voices: 3)
+await effects.prepare([Effect.clink])
+await effects.play(Effect.clink, volume: 0.6)
+```
+
+It does not read the audio-enabled setting: decide whether to play before calling it.
+
 ## Example App
 
 The repository includes an iOS example app that demonstrates both playback behaviours side by side. Open `AudioManager.xcworkspace` to see the package sources and the example project together in one workspace.
